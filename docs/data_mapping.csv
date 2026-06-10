@@ -1,0 +1,9 @@
+source_field,target_field,transformation,sensitivity,notes
+transaction_id,transaction_id,deduplicate; keep first,Internal,PK — must be unique [cite: 52]
+customer_id,customer_id,none; quarantine if null,Confidential,FK — critical field for downstream joins [cite: 59, 61]
+transaction_date,transaction_date,normalise to ISO 8601 (YYYY-MM-DD),Internal,see Section 3.1 #4 [cite: 59]
+amount,amount_gbp,strip symbols and commas; cast to float; store absolute value,Confidential,see Section 3.1 #3 [cite: 52, 59]
+currency_unit,currency_unit,standardise to uppercase 3-character ISO 4217,Internal,see Section 3.1 #5 [cite: 59]
+channel,channel,strip whitespace; uppercase; map to canonical values,Internal,see Section 3.1 #6 [cite: 59]
+counterparty_id,counterparty_id,none,Confidential,linked to external party account
+branch_code,branch_code,none; flag nulls in audit log if channel is BRANCH,Internal,valid null if ONLINE or MOBILE [cite: 59]

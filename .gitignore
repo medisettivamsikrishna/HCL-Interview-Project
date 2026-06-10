@@ -1,0 +1,12 @@
+# Ignore virtual environment
+.venv/
+
+# Ignore PyCharm configuration
+.idea/
+
+# Ignore local database dumps and quarantine files
+bq_*.csv
+quarantine_*.csv
+
+# Ignore lock files
+.~lock.*

@@ -1,0 +1,24 @@
+gcp:
+  project_id: "vamsi-practice-project"  # Matches your active project workspace string
+  location: "asia-south1"               # Closest GCP region to your current physical location (Mumbai)
+  storage:
+    raw_bucket: "gs://vamsi-hcl-interview-project"
+    quarantine_path: "gs://vamsi-hcl-interview-project/quarantine/"
+    cleansed_path: "gs://vamsi-hcl-interview-project/cleansed/"
+
+bigquery:
+  dataset: "ecp_hackathon"               # Pre-created dataset name specified in Section 9
+  tables:
+    dim_customer: "dim_customer"
+    fact_transactions: "fact_transactions"
+    mart_high_risk: "mart_high_risk_activity"
+    quality_log: "pipeline_quality_log"
+
+quality_gate:
+  max_failure_rate: 0.10                 # Halt execution if more than 10% of records fail schema validation
+
+velocity:
+  window_days: [7, 30]                   # Time ranges for calculating fraud analytics
+  thresholds:
+    high_txn_count_7d: 10                # Flag if a customer performs more than 10 transactions in a week
+    high_total_value_30d: 50000          # Flag if volume exceeds £50,000 within a rolling month
